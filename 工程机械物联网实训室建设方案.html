@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工程机械物联网实训室建设方案</title>
+<style>
+  :root{
+    --brand:#1f4e79;
+    --brand-light:#2e6ea8;
+    --accent:#e8a33d;
+    --bg:#ffffff;
+    --ink:#222;
+    --muted:#5b6b7b;
+    --line:#e2e8f0;
+    --soft:#f5f8fc;
+    --code:#0f3d3e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    color:var(--ink);line-height:1.75;margin:0;background:var(--soft);
+  }
+  .page{max-width:960px;margin:0 auto;background:var(--bg);padding:56px 64px;
+    box-shadow:0 0 40px rgba(0,0,0,.06);}
+  /* 封面 */
+  .cover{text-align:center;padding:80px 20px 60px;border-bottom:4px solid var(--brand);}
+  .cover .tag{display:inline-block;letter-spacing:.4em;color:var(--brand-light);
+    font-size:14px;border:1px solid var(--brand-light);padding:6px 18px;border-radius:30px;margin-bottom:26px;}
+  .cover h1{font-size:38px;margin:0 0 14px;color:var(--brand);font-weight:800;letter-spacing:.04em;}
+  .cover .sub{font-size:18px;color:var(--muted);margin-bottom:40px;}
+  .cover .meta{color:var(--muted);font-size:14px;line-height:2;}
+  .cover .meta b{color:var(--ink);}
+  /* 目录 */
+  .toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:28px 36px;margin:40px 0;}
+  .toc h2{margin:0 0 14px;font-size:18px;color:var(--brand);}
+  .toc ol{margin:0;padding-left:22px;}
+  .toc li{margin:6px 0;}
+  .toc a{color:var(--brand-light);text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  h2.sec{font-size:24px;color:var(--brand);border-left:6px solid var(--accent);
+    padding-left:14px;margin:48px 0 18px;font-weight:800;}
+  h3{font-size:18px;color:var(--brand-light);margin:28px 0 10px;}
+  h4{font-size:15px;color:var(--ink);margin:18px 0 6px;}
+  p{margin:10px 0;}
+  ul,ol{padding-left:24px;}
+  li{margin:6px 0;}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--brand);color:#fff;font-weight:600;}
+  tr:nth-child(even) td{background:var(--soft);}
+  .card{border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:16px 0;background:#fff;}
+  .card.tip{background:#fff7e9;border-color:#f0d29a;}
+  .card.blue{background:#eef5fb;border-color:#cfe0f1;}
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0;}
+  .kpi .box{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center;background:var(--soft);}
+  .kpi .num{font-size:26px;font-weight:800;color:var(--brand);}
+  .kpi .lbl{font-size:13px;color:var(--muted);margin-top:4px;}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0;}
+  .flow .node{flex:1;min-width:160px;border:1px solid var(--brand-light);border-radius:8px;padding:14px;background:#eef5fb;}
+  .flow .node .t{font-weight:700;color:var(--brand);}
+  .flow .node .d{font-size:13px;color:var(--muted);}
+  .flow .arrow{display:flex;align-items:center;color:var(--accent);font-size:22px;}
+  .note{font-size:13px;color:var(--muted);}
+  .footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;text-align:center;}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;padding:2px 10px;border-radius:20px;margin-right:6px;vertical-align:middle;}
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;max-width:100%;padding:24px 28px;}
+    .toc{break-after:page;}
+    h2.sec{break-before:page;}
+    .flow .node{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 封面 -->
+  <div class="cover">
+    <div class="tag">智 能 制 造 · 物 联 工 程</div>
+    <h1>工程机械物联网实训室建设方案</h1>
+    <div class="sub">面向挖掘机 · 装载机 · 塔吊 · 起重机等典型装备的"感—传—知—用"实训体系</div>
+    <div class="meta">
+      适用对象：<b>高等职业院校 / 应用型本科</b><br>
+      建设定位：<b>理实一体化 · 数字孪生 · 科研竞赛 · 社会培训</b><br>
+      文档版本：<b>V1.0</b> &nbsp;|&nbsp; 编制日期：<b>2026 年 7 月</b>
+    </div>
+  </div>
+
+  <!-- 目录 -->
+  <nav class="toc">
+    <h2>目 录</h2>
+    <ol>
+      <li><a href="#s1">项目背景与建设意义</a></li>
+      <li><a href="#s2">建设目标与功能定位</a></li>
+      <li><a href="#s3">建设原则</a></li>
+      <li><a href="#s4">总体架构设计</a></li>
+      <li><a href="#s5">设备配置方案（含清单）</a></li>
+      <li><a href="#s6">功能分区与空间布局</a></li>
+      <li><a href="#s7">物联网系统详细设计</a></li>
+      <li><a href="#s8">实训课程体系</a></li>
+      <li><a href="#s9">软件平台与数字孪生</a></li>
+      <li><a href="#s10">师资与安全体系</a></li>
+      <li><a href="#s11">预算估算</a></li>
+      <li><a href="#s12">实施进度计划</a></li>
+      <li><a href="#s13">预期效益与考核指标</a></li>
+      <li><a href="#s14">风险分析与对策</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <h2 class="sec" id="s1">一、项目背景与建设意义</h2>
+  <h3>1.1 行业背景</h3>
+  <p>工程机械是国民基础设施建设的"钢筋铁骨"。近年来，在《"十四五"智能制造发展规划》《5G 应用"扬帆"行动计划》等政策驱动下，工程机械加速向<b>电动化、智能化、网联化</b>升级。以三一、徐工、中联重科为代表的龙头企业，已在其产品中规模部署远程监控、故障诊断、预测性维护与无人驾驶工况，设备全生命周期数据成为核心资产。</p>
+  <p>行业从"卖设备"转向"卖设备 + 服务 + 数据"，对既懂机械结构、又懂传感器、通信与云平台分析的复合型人才需求急剧增长。传统实训室多以"拆装 + 操作"为主，缺乏<b>数据采集、边缘计算、远程运维、数字孪生</b>等物联网核心能力的训练载体，难以匹配产业新需求。</p>
+
+  <h3>1.2 建设意义</h3>
+  <ul>
+    <li><b>补齐能力断层：</b>将物联网"感知—传输—平台—应用"全技术栈落到真实工程机械上，打通"机械 + 电子 + 通信 + 软件 + 数据"的跨学科链路。</li>
+    <li><b>支撑"1+X"与赛证融通：</b>对接"工程机械数字化运营管理""工业机器人运维""物联网安装调试"等职业技能等级证书与职业院校技能大赛。</li>
+    <li><b>服务科研与社会培训：</b>为教师课题、学生创新、企业员工技能提升提供真实数据环境与实验平台。</li>
+  </ul>
+
+  <!-- 2 -->
+  <h2 class="sec" id="s2">二、建设目标与功能定位</h2>
+  <h3>2.1 总体目标</h3>
+  <p>建成一个以<b>挖掘机、装载机、塔吊、起重机</b>四类典型装备为物理对象，集<b>结构认知、传感部署、数据采集、边缘计算、云平台运维、数字孪生、故障诊断、预测性维护</b>于一体的高水平工程机械物联网实训室，可同时满足<b>日常教学、综合实训、技能竞赛、教师科研、社会培训</b>五类需求。</p>
+
+  <div class="kpi">
+    <div class="box"><div class="num">4类</div><div class="lbl">典型装备实训单元</div></div>
+    <div class="box"><div class="num">≥30</div><div class="lbl">可并发实训工位</div></div>
+    <div class="box"><div class="num">8大</div><div class="lbl">模块化实训课程</div></div>
+    <div class="box"><div class="num">1套</div><div class="lbl">数字孪生监控平台</div></div>
+  </div>
+
+  <h3>2.2 功能定位</h3>
+  <table>
+    <tr><th>功能</th><th>说明</th><th>服务对象</th></tr>
+    <tr><td>教学演示</td><td>装备结构、工作原理、传感器布局可视化讲解</td><td>全体学生</td></tr>
+    <tr><td>实操训练</td><td>传感器安装、网关配置、通信调试、数据上云</td><td>专业核心课</td></tr>
+    <tr><td>综合实训</td><td>真实工况下数据采集 + 监控大屏 + 故障排查项目</td><td>高年级/实训周</td></tr>
+    <tr><td>科研竞赛</td><td>预测性维护算法、数字孪生建模、创新创业项目</td><td>教师/竞赛队</td></tr>
+    <tr><td>社会培训</td><td>企业售后工程师、运维人员物联网技能认证</td><td>行业企业</td></tr>
+  </table>
+
+  <!-- 3 -->
+  <h2 class="sec" id="s3">三、建设原则</h2>
+  <ul>
+    <li><span class="badge">真实</span>以真实装备（或高仿真教学机）为载体，避免纯虚拟演示，数据来自真实传感器。</li>
+    <li><span class="badge">分层</span>感知层→网络层→平台层→应用层逐级解耦，每层级可独立开课、独立考核。</li>
+    <li><span class="badge">开放</span>采用标准协议（CAN/J1939、Modbus、MQTT、OPC UA），支持二次开发与算法接入。</li>
+    <li><span class="badge">安全</span>实训装备设置硬件急停、软件限幅、电子围栏，教学数据与企业生产数据物理隔离。</li>
+    <li><span class="badge">可扩</span>预留接口与算力，后续可增配无人驾驶、BIM 互联、AI 视觉等模块。</li>
+  </ul>
+
+  <!-- 4 -->
+  <h2 class="sec" id="s4">四、总体架构设计</h2>
+  <p>实训室采用"端—边—云—用"四层物联网架构，并叠加<b>数字孪生</b>与<b>实训管理</b>两条贯穿主线。</p>
+  <div class="flow">
+    <div class="node"><div class="t">感知层（端）</div><div class="d">倾角/位移/压力/流量/转速/油温/电流/北斗/GPS/视频</div></div>
+    <div class="arrow">→</div>
+    <div class="node"><div class="t">网络层（边）</div><div class="d">边缘网关：CAN/J1939、Modbus 采集，5G/4G/WiFi/NB-IoT 回传，本地缓存</div></div>
+    <div class="arrow">→</div>
+    <div class="node"><div class="t">平台层（云）</div><div class="d">设备接入、时序数据库、规则引擎、数字孪生引擎、API</div></div>
+    <div class="arrow">→</div>
+    <div class="node"><div class="t">应用层（用）</div><div class="d">监控大屏、故障诊断、预测维护、实训考核、移动运维</div></div>
+  </div>
+  <div class="card blue">
+    <b>两条主线：</b><br>
+    ① <b>数字孪生主线</b>——每台装备在平台侧建立三维模型，实时映射姿态、工况、健康状态；<br>
+    ② <b>实训管理主线</b>——任务下发、过程采集、自动评分、成果归档全流程数字化。
+  </div>
+
+  <!-- 5 -->
+  <h2 class="sec" id="s5">五、设备配置方案</h2>
+  <p class="note">说明：为保障教学安全与成本可控，建议采用"<b>1 台真实可动教学机 + 若干高仿真静态剖切机 + 1:10 电控模型</b>"的组合。以下按"每类装备 1 套实训单元"配置，共 4 套，可据预算增减。</p>
+
+  <h3>5.1 挖掘机实训单元</h3>
+  <ul>
+    <li>对象：小型液压挖掘机（或 1:8 电控挖掘机模型，支持动臂/斗杆/铲斗联动）</li>
+    <li>监测点：动臂/斗杆/铲斗倾角与油缸位移、泵出口压力、液压油温、发动机转速/水温、回转角度、北斗定位、360° 影像</li>
+    <li>典型实训：挖掘机姿态解算、作业时长与油耗统计、防倾覆报警、属具识别</li>
+  </ul>
+
+  <h3>5.2 装载机实训单元</h3>
+  <ul>
+    <li>对象：小型轮式装载机（或 1:8 电控模型，支持铲斗举升/翻转、转向）</li>
+    <li>监测点：车架倾角、举升油缸压力、转向角度、变速器油温、轮胎/轮边转速、载重估算（基于举升压力与位移）</li>
+    <li>典型实训：载重估算算法、V 型作业循环计时、能量回收演示</li>
+  </ul>
+
+  <h3>5.3 塔吊实训单元</h3>
+  <ul>
+    <li>对象：教学型塔式起重机（或 1:12 电动塔吊模型，含回转/变幅/起升三机构）</li>
+    <li>监测点：吊重、力矩（防超载）、起升高度、幅度、回转角度、风速/风向、塔身垂直度、吊钩视频、群塔防碰撞（多机相对位置）</li>
+    <li>典型实训：力矩限制器原理、风速超限保护、群塔防碰撞逻辑、黑匣子数据回放</li>
+  </ul>
+
+  <h3>5.4 起重机实训单元</h3>
+  <ul>
+    <li>对象：教学型汽车起重机/随车吊（或 1:12 电控模型，含支腿/吊臂/卷扬）</li>
+    <li>监测点：吊重、吊臂角度/长度、支腿压力（防倾覆）、回转、风速、钢丝绳张力、力矩</li>
+    <li>典型实训：支腿压力平衡监测、吊臂工况安全域、力矩超限联锁保护</li>
+  </ul>
+
+  <h3>5.5 公共物联网基础设备</h3>
+  <ul>
+    <li>边缘网关 ×4（每装备 1 台，支持 CAN/RS485/以太网/5G）</li>
+    <li>工业交换机、WiFi/5G CPE、北斗基准站（可选）</li>
+    <li>实训服务器（虚拟化：时序数据库 + 数字孪生引擎 + 教学平台）</li>
+    <li>传感器实训套件库（倾角、压力、位移、流量、温湿度、电流、振动等可拆装模块）</li>
+    <li>监控大屏（LED 拼接屏或 4K 电视墙）、教师主控台</li>
+  </ul>
+
+  <h3>5.6 设备配置清单（概览）</h3>
+  <table>
+    <tr><th>类别</th><th>设备/系统</th><th>数量</th><th>主要功能</th></tr>
+    <tr><td>挖掘机</td><td>液压挖掘机教学单元（含传感器套件）</td><td>1 套</td><td>姿态/液压/位置监测</td></tr>
+    <tr><td>装载机</td><td>轮式装载机教学单元（含传感器套件）</td><td>1 套</td><td>载重/姿态/转向监测</td></tr>
+    <tr><td>塔吊</td><td>塔式起重机教学单元（含黑匣子）</td><td>1 套</td><td>力矩/高度/防碰撞</td></tr>
+    <tr><td>起重机</td><td>汽车起重机教学单元（含支腿监测）</td><td>1 套</td><td>吊重/倾角/防倾覆</td></tr>
+    <tr><td>网络</td><td>工业边缘网关</td><td>4 台</td><td>协议解析与回传</td></tr>
+    <tr><td>网络</td><td>交换机 + 5G CPE + 无线 AP</td><td>1 批</td><td>实训室组网</td></tr>
+    <tr><td>平台</td><td>实训服务器（双路/虚拟化）</td><td>1 台</td><td>数据/孪生/教学</td></tr>
+    <tr><td>平台</td><td>数字孪生与监控软件</td><td>1 套</td><td>三维映射+大屏</td></tr>
+    <tr><td>展示</td><td>监控大屏 + 教师主控台</td><td>1 套</td><td>集中展示与管控</td></tr>
+    <tr><td>工具</td><td>传感器/通信实训套件</td><td>若干</td><td>拆装与调试练习</td></tr>
+  </table>
+
+  <!-- 6 -->
+  <h2 class="sec" id="s6">六、功能分区与空间布局</h2>
+  <p>建议实训室面积 <b>200–300 m²</b>，划分为五个功能区：</p>
+  <table>
+    <tr><th>分区</th><th>面积占比</th><th>配置要点</th></tr>
+    <tr><td>装备展示与实操区</td><td>45%</td><td>四台装备按"L"或环形布置，地面画线分区，设急停与围栏</td></tr>
+    <tr><td>传感与网关实训区</td><td>15%</td><td>工作台 + 拆装传感器套件，可单独练习接线与配置</td></tr>
+    <tr><td>教学与讨论区</td><td>15%</td><td>可移动桌椅 + 投影，用于原理讲解与小组讨论</td></tr>
+    <tr><td>监控中心区</td><td>15%</td><td>监控大屏 + 教师主控台，集中查看四机实时数据</td></tr>
+    <tr><td>储运与准备区</td><td>10%</td><td>工具柜、备件、模型收纳</td></tr>
+  </table>
+  <div class="card tip"><b>布局提示：</b>装备区与监控中心之间用玻璃隔断，既保证视线通透又满足安全隔离；所有线缆走桥架或地槽，标识清晰，便于教学讲解。</div>
+
+  <!-- 7 -->
+  <h2 class="sec" id="s7">七、物联网系统详细设计</h2>
+  <h3>7.1 感知层</h3>
+  <ul>
+    <li><b>机械量：</b>倾角传感器（±90°，精度 0.1°）、拉线/磁致位移传感器、压力变送器（0–40 MPa）、流量传感器、转速/编码器。</li>
+    <li><b>电气量：</b>电流互感器、电压/功率模块，用于能耗与电机健康评估。</li>
+    <li><b>环境与安全：</b>风速仪、温湿度、北斗/GPS 定位模块、IPC 摄像头。</li>
+    <li><b>总线接入：</b>通过 CAN/J1939 读取发动机 ECU 与控制器原生数据，兼顾"外接传感器"与"总线直读"两种教学路径。</li>
+  </ul>
+  <h3>7.2 网络层（边缘）</h3>
+  <ul>
+    <li>边缘网关内置协议栈：CAN、Modbus RTU/TCP、OPC UA；上行支持 MQTT/HTTP over 5G/4G/WiFi。</li>
+    <li>具备<b>边缘计算</b>能力：本地完成滤波、特征提取、超限判断，断网可缓存数据，恢复后补传。</li>
+    <li>网络隔离：教学网与企业网/VPN 物理分离，保证数据安全。</li>
+  </ul>
+  <h3>7.3 平台层（云）</h3>
+  <ul>
+    <li><b>设备接入与管理：</b>统一设备建模、证书鉴权、远程配置与 OTA。</li>
+    <li><b>时序数据库：</b>存储高频采样数据（InfluxDB/TDengine 类），支持按装备/测点/时间快速检索。</li>
+    <li><b>规则引擎：</b>配置报警阈值与联动（如风速超限→塔吊降速→平台弹窗）。</li>
+    <li><b>API 开放：</b>向教学与科研提供标准 REST/WebSocket 接口，便于算法接入。</li>
+  </ul>
+  <h3>7.4 应用层</h3>
+  <ul>
+    <li><b>集中监控大屏：</b>四机实时姿态、工况、健康分、报警列表一屏总览。</li>
+    <li><b>故障诊断：</b>基于规则 + 数据驱动的故障码定位与处置建议。</li>
+    <li><b>预测性维护：</b>振动/油温趋势分析，给出保养提醒（科研可接 LSTM/树模型）。</li>
+    <li><b>移动运维：</b>微信/小程序查看设备状态，扫码报修。</li>
+    <li><b>实训考核：</b>任务下发、操作留痕、自动评分。</li>
+  </ul>
+
+  <!-- 8 -->
+  <h2 class="sec" id="s8">八、实训课程体系</h2>
+  <p>课程采用"基础→专项→综合"三级递进，每门含理论 + 实操 + 考核。</p>
+  <table>
+    <tr><th>模块</th><th>课程/项目示例</th><th>能力产出</th></tr>
+    <tr><td>① 装备认知</td><td>四类装备结构与工作原理、安全规范</td><td>识图、结构认知</td></tr>
+    <tr><td>② 传感与部署</td><td>传感器选型、安装、标定、抗干扰</td><td>传感部署能力</td></tr>
+    <tr><td>③ 数据采集与通信</td><td>CAN/J1939、Modbus 解析、网关配置、MQTT 上云</td><td>通信调试能力</td></tr>
+    <tr><td>④ 边缘计算</td><td>数据滤波、特征提取、边缘告警脚本</td><td>边缘开发能力</td></tr>
+    <tr><td>⑤ 云平台与可视化</td><td>平台建模、时序库查询、组态大屏</td><td>平台运维能力</td></tr>
+    <tr><td>⑥ 故障诊断</td><td>故障码解读、诊断树、远程排查</td><td>诊断排障能力</td></tr>
+    <tr><td>⑦ 数字孪生</td><td>三维建模、实时映射、工况仿真</td><td>孪生建模能力</td></tr>
+    <tr><td>⑧ 综合实训</td><td>四机联网监控 + 预测维护 + 竞赛项目</td><td>综合工程能力</td></tr>
+  </table>
+
+  <!-- 9 -->
+  <h2 class="sec" id="s9">九、软件平台与数字孪生</h2>
+  <ul>
+    <li><b>数字孪生引擎：</b>基于 Unity/WebGL 或国产三维引擎构建四机数字模型，绑定实时数据驱动关节运动与状态变色。</li>
+    <li><b>监控组态：</b>提供拖拽式大屏编辑，教师可快速搭建不同装备监控页面。</li>
+    <li><b>实训管理：</b>班级管理、任务库、过程数据采集、自动评分与成绩导出（对接教务）。</li>
+    <li><b>开放实验：</b>预留 Python/API 接口，支持学生接入预测性维护、视觉识别等算法。</li>
+  </ul>
+  <div class="card blue"><b>数字孪生教学价值：</b>危险工况（超载、倾覆、碰撞）可在虚拟侧先演示再上真机，既保安全又降损耗；同时为科研提供"虚实结合"的实验闭环。</div>
+
+  <!-- 10 -->
+  <h2 class="sec" id="s10">十、师资与安全体系</h2>
+  <h3>10.1 师资</h3>
+  <ul>
+    <li>建议配备：机械类 2 人、电子信息/物联网 2 人、软件/数据 1 人，形成跨学科教学团队。</li>
+    <li>每年安排教师进企业（主机厂/服务商）实践 ≥2 周，参与真实物联网项目。</li>
+    <li>引入企业导师（远程运维工程师）开展讲座与实训指导。</li>
+  </ul>
+  <h3>10.2 安全</h3>
+  <ul>
+    <li><b>硬件：</b>每台装备独立急停、限位、电子围栏；模型机电压≤24V 安全电压。</li>
+    <li><b>软件：</b>动作限幅、超速/超载联锁、操作权限分级。</li>
+    <li><b>管理：</b>安全准入考试、实训登记、应急预案与保险。</li>
+  </ul>
+
+  <!-- 11 -->
+  <h2 class="sec" id="s11">十一、预算估算</h2>
+  <p class="note">以下为高职/应用型本科档次参考估算（单位：万元），实际以招标与选型为准。区间约 <b>220–420 万</b>。</p>
+  <table>
+    <tr><th>序号</th><th>项目</th><th>估算（万元）</th><th>备注</th></tr>
+    <tr><td>1</td><td>挖掘机教学单元</td><td>35–60</td><td>真实机/模型任选</td></tr>
+    <tr><td>2</td><td>装载机教学单元</td><td>30–50</td><td></td></tr>
+    <tr><td>3</td><td>塔吊教学单元</td><td>40–70</td><td>含黑匣子/防碰撞</td></tr>
+    <tr><td>4</td><td>起重机教学单元</td><td>40–65</td><td>含支腿监测</td></tr>
+    <tr><td>5</td><td>物联网基础设备</td><td>30–50</td><td>网关/交换/5G/北斗</td></tr>
+    <tr><td>6</td><td>服务器与软件平台</td><td>25–45</td><td>含数字孪生/教学平台</td></tr>
+    <tr><td>7</td><td>监控大屏与装修</td><td>20–35</td><td>含桥架/隔断/标识</td></tr>
+    <tr><td>8</td><td>实训套件与工具</td><td>10–18</td><td>传感器/通信套件</td></tr>
+    <tr><td>9</td><td>课程资源与培训</td><td>10–20</td><td>教材/资源库/师资培训</td></tr>
+    <tr><td colspan="2" style="text-align:right;font-weight:700;">合计</td><td><b>240–413</b></td><td>不含土建改造</td></tr>
+  </table>
+
+  <!-- 12 -->
+  <h2 class="sec" id="s12">十二、实施进度计划</h2>
+  <table>
+    <tr><th>阶段</th><th>周期</th><th>主要工作</th></tr>
+    <tr><td>需求与方案</td><td>第 1–2 月</td><td>调研、细化方案、选型、预算报批</td></tr>
+    <tr><td>采购与装修</td><td>第 3–5 月</td><td>招标采购、场地装修与组网布线</td></tr>
+    <tr><td>安装调试</td><td>第 6–7 月</td><td>装备就位、传感器部署、平台部署联调</td></tr>
+    <tr><td>课程与培训</td><td>第 8 月</td><td>课程资源开发、教师培训、试运行</td></tr>
+    <tr><td>验收与运营</td><td>第 9 月</td><td>项目验收、开放教学与对外培训</td></tr>
+  </table>
+
+  <!-- 13 -->
+  <h2 class="sec" id="s13">十三、预期效益与考核指标</h2>
+  <div class="kpi">
+    <div class="box"><div class="num">≥4</div><div class="lbl">门核心课程落地</div></div>
+    <div class="box"><div class="num">≥500</div><div class="lbl">年实训人时</div></div>
+    <div class="box"><div class="num">≥3</div><div class="lbl">年竞赛/奖项</div></div>
+    <div class="box"><div class="num">≥2</div><div class="lbl">年横向/培训项目</div></div>
+  </div>
+  <ul>
+    <li>学生物联网相关岗位对口率与起薪提升；教师产出教研论文/专利/教材。</li>
+    <li>形成可复制的"<b>工程机械 + 物联网</b>"实训标准与资源库，辐射区域内院校。</li>
+  </ul>
+
+  <!-- 14 -->
+  <h2 class="sec" id="s14">十四、风险分析与对策</h2>
+  <table>
+    <tr><th>风险</th><th>对策</th></tr>
+    <tr><td>真机成本高、安全隐患大</td><td>采用"模型机 + 高仿真剖切机 + 真实总线数据"组合，危险工况走数字孪生</td></tr>
+    <tr><td>设备协议不统一、对接难</td><td>统一边缘网关 + 标准协议，采购时约定数据接口开放</td></tr>
+    <tr><td>师资跨学科不足</td><td>校企共育 + 企业导师 + 教师进企实践</td></tr>
+    <tr><td>建成后利用率低</td><td>绑定证书/竞赛/社会培训，纳入教学计划与考核</td></tr>
+    <tr><td>技术迭代快</td><td>平台与接口开放化、模块化，预留升级槽位</td></tr>
+  </table>
+
+  <div class="footer">
+    工程机械物联网实训室建设方案（高职/应用型本科版） · V1.0 · 2026-07<br>
+    本文为方案模板，具体设备型号、数量与预算以实际招标与现场勘测为准。
+  </div>
+
+</div>
+</body>
+</html>

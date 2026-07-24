@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工程机械物联网实训室技术方案</title>
+<style>
+  :root{
+    --brand:#1f4e79;--brand-light:#2e6ea8;--accent:#e8a33d;
+    --bg:#fff;--ink:#222;--muted:#5b6b7b;--line:#e2e8f0;--soft:#f5f8fc;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    color:var(--ink);line-height:1.7;margin:0;background:var(--soft);}
+  .page{max-width:1000px;margin:0 auto;background:var(--bg);padding:54px 60px;
+    box-shadow:0 0 40px rgba(0,0,0,.06);}
+  .cover{text-align:center;padding:66px 20px 46px;border-bottom:4px solid var(--brand);}
+  .cover .tag{display:inline-block;letter-spacing:.4em;color:var(--brand-light);font-size:14px;
+    border:1px solid var(--brand-light);padding:6px 18px;border-radius:30px;margin-bottom:22px;}
+  .cover h1{font-size:35px;margin:0 0 12px;color:var(--brand);font-weight:800;}
+  .cover .sub{font-size:16px;color:var(--muted);margin-bottom:30px;}
+  .cover .meta{color:var(--muted);font-size:13.5px;line-height:2;}
+  .cover .meta b{color:var(--ink);}
+  .toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:24px 34px;margin:34px 0;}
+  .toc h2{margin:0 0 10px;font-size:17px;color:var(--brand);}
+  .toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px;}
+  .toc li{margin:4px 0;break-inside:avoid;}
+  .toc a{color:var(--brand-light);text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  h2.sec{font-size:22px;color:var(--brand);border-left:6px solid var(--accent);
+    padding-left:14px;margin:42px 0 14px;font-weight:800;break-before:page;}
+  h3{font-size:16px;color:var(--brand-light);margin:22px 0 7px;}
+  h4{font-size:14px;color:var(--ink);margin:14px 0 3px;}
+  p{margin:8px 0;}
+  ul,ol{padding-left:22px;}
+  li{margin:4px 0;}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  th{background:var(--brand);color:#fff;font-weight:600;}
+  tr:nth-child(even) td{background:var(--soft);}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0;background:#fff;}
+  .card.tip{background:#fff7e9;border-color:#f0d29a;}
+  .card.blue{background:#eef5fb;border-color:#cfe0f1;}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:11.5px;
+    padding:2px 8px;border-radius:20px;margin-right:4px;vertical-align:middle;}
+  .kpi{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+  .kpi .box{flex:1;min-width:130px;border:1px solid var(--line);border-radius:10px;
+    padding:12px;text-align:center;background:var(--soft);}
+  .kpi .num{font-size:22px;font-weight:800;color:var(--brand);}
+  .kpi .lbl{font-size:12px;color:var(--muted);margin-top:2px;}
+  code{background:#eef2f7;padding:1px 6px;border-radius:4px;font-size:12.5px;color:#0f3d3e;}
+  .note{font-size:12px;color:var(--muted);}
+  .footer{margin-top:50px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px;text-align:center;}
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;max-width:100%;padding:20px 24px;}
+    .toc{break-after:page;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="tag">建 设 方 案 · 技 术 深 化</div>
+    <h1>工程机械物联网实训室技术方案</h1>
+    <div class="sub">建设内容与明细：架构 · 设备参数 · 测点表 · 通信协议 · BOM · 技术指标</div>
+    <div class="meta">
+      文档定位：<b>建设方案技术深化 / 招标技术规格依据</b><br>
+      文档版本：<b>V1.0</b> &nbsp;|&nbsp; 编制日期：<b>2026 年 7 月</b>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <h2>目 录</h2>
+    <ol>
+      <li><a href="#s1">概述与技术目标</a></li>
+      <li><a href="#s2">总体技术架构</a></li>
+      <li><a href="#s3">感知层技术方案</a></li>
+      <li><a href="#s4">网络与边缘层方案</a></li>
+      <li><a href="#s5">平台层技术方案</a></li>
+      <li><a href="#s6">应用层技术方案</a></li>
+      <li><a href="#s7">数据规范与测点表</a></li>
+      <li><a href="#s8">数字孪生技术</a></li>
+      <li><a href="#s9">安全技术方案</a></li>
+      <li><a href="#s10">设备材料明细（BOM）</a></li>
+      <li><a href="#s11">关键技术指标</a></li>
+      <li><a href="#s12">标准与规范</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <h2 class="sec" id="s1">一、概述与技术目标</h2>
+  <p>本技术方案为建设方案的<b>技术深化文件</b>，用于明确实训室的技术架构、设备技术参数、数据规范与验收技术指标，可作为招标技术规格书与深化设计的直接依据。</p>
+  <h3>1.1 技术目标</h3>
+  <ul>
+    <li>对<span class="badge">挖掘机</span><span class="badge">装载机</span><span class="badge">塔吊</span><span class="badge">起重机</span>四类装备实现<b>全要素感知</b>（机械量/电气量/环境量/位置/视频）。</li>
+    <li>构建<b>端—边—云—用</b>标准化物联网链路，协议开放、可二次开发。</li>
+    <li>建立<b>统一数据模型与测点编码</b>，支撑监控、诊断、预测维护与数字孪生。</li>
+    <li>满足教学安全与等保 2.0 基本要求，教学/企业数据隔离。</li>
+  </ul>
+
+  <!-- 2 -->
+  <h2 class="sec" id="s2">二、总体技术架构</h2>
+  <div class="card blue">
+    <b>四层架构 + 双主线</b><br>
+    <code>感知层（传感器/CAN/视频）</code> → <code>边缘层（网关：协议解析+边缘计算）</code> → <code>平台层（接入/时序库/规则引擎/孪生引擎）</code> → <code>应用层（大屏/诊断/预测/考核）</code><br>
+    主线①数字孪生实时映射；主线②实训过程数字化管理。
+  </div>
+  <h3>2.1 技术栈选型</h3>
+  <table>
+    <tr><th>层级</th><th>关键技术/协议</th><th>选型说明</th></tr>
+    <tr><td>感知</td><td>CAN/J1939、RS485/Modbus、模拟量 4–20mA、脉冲</td><td>兼容原车总线与外接传感器</td></tr>
+    <tr><td>边缘</td><td>ARM 工业网关、Linux、Docker</td><td>支持本地脚本与容器化应用</td></tr>
+    <tr><td>网络</td><td>5G/4G、WiFi6、工业以太网、NB-IoT</td><td>多链路冗余回传</td></tr>
+    <tr><td>平台</td><td>MQTT、Kafka、时序库（TDengine/InfluxDB）、REST/WebSocket</td><td>高并发时序写入与查询</td></tr>
+    <tr><td>孪生</td><td>WebGL/Unity、Three.js</td><td>轻量、浏览器可运行</td></tr>
+    <tr><td>应用</td><td>Vue/React、Node.js、Python（算法）</td><td>前后端分离、易扩展</td></tr>
+  </table>
+
+  <!-- 3 -->
+  <h2 class="sec" id="s3">三、感知层技术方案</h2>
+  <p>每类装备按"结构量 + 动力量 + 安全量 + 环境量"四类布点，配高仿真教学机时采用同原理缩比传感器，保证测点语义一致。</p>
+
+  <h3>3.1 挖掘机感知方案</h3>
+  <table>
+    <tr><th>测点</th><th>类型</th><th>量程/精度</th><th>安装位置</th></tr>
+    <tr><td>动臂/斗杆/铲斗倾角</td><td>双轴倾角</td><td>±90° / 0.1°</td><td>各构件铰接处</td></tr>
+    <tr><td>油缸位移（3 路）</td><td>拉线/磁致</td><td>0–2000mm / 0.5%FS</td><td>油缸外伸端</td></tr>
+    <tr><td>泵出口压力</td><td>压力变送器</td><td>0–40MPa / 0.5%</td><td>主泵出口</td></tr>
+    <tr><td>液压油温</td><td>PT100</td><td>0–120℃ / ±1℃</td><td>油箱</td></tr>
+    <tr><td>发动机转速/水温</td><td>CAN/J1939</td><td>直读 ECU</td><td>OBD 总线</td></tr>
+    <tr><td>回转角度</td><td>绝对值编码器</td><td>0–360° / 0.1°</td><td>回转支承</td></tr>
+    <tr><td>定位</td><td>北斗/GPS 模组</td><td>亚米级（RTK 可选）</td><td>上车</td></tr>
+    <tr><td>视频</td><td>IPC 摄像头</td><td>1080P/星光级</td><td>尾部+工作装置</td></tr>
+  </table>
+
+  <h3>3.2 装载机感知方案</h3>
+  <table>
+    <tr><th>测点</th><th>类型</th><th>量程/精度</th><th>说明</th></tr>
+    <tr><td>车架倾角</td><td>双轴倾角</td><td>±30° / 0.1°</td><td>防侧翻</td></tr>
+    <tr><td>举升油缸压力</td><td>压力变送器</td><td>0–25MPa</td><td>载重估算输入</td></tr>
+    <tr><td>转向角度</td><td>转角传感器</td><td>±45° / 0.5°</td><td>铰接处</td></tr>
+    <tr><td>变速器油温</td><td>PT100</td><td>0–120℃</td><td></td></tr>
+    <tr><td>轮边转速</td><td>霍尔/编码器</td><td>0–3000rpm</td><td>车速估算</td></tr>
+    <tr><td>载重估算</td><td>算法量</td><td>—</td><td>基于举升压力+位移</td></tr>
+  </table>
+
+  <h3>3.3 塔吊感知方案</h3>
+  <table>
+    <tr><th>测点</th><th>类型</th><th>量程/精度</th><th>说明</th></tr>
+    <tr><td>吊重</td><td>重量传感器</td><td>0–额定 / 1%</td><td>起升绳</td></tr>
+    <tr><td>力矩</td><td>计算量</td><td>—</td><td>吊重×幅度，防超载</td></tr>
+    <tr><td>起升高度</td><td>编码器/测长</td><td>0–200m / 0.5m</td><td>卷扬</td></tr>
+    <tr><td>幅度</td><td>角度/行程</td><td>0–70m / 0.1m</td><td>变幅小车</td></tr>
+    <tr><td>回转角度</td><td>绝对值编码器</td><td>0–360°</td><td>塔帽</td></tr>
+    <tr><td>风速/风向</td><td>超声波风仪</td><td>0–60m/s / ±0.5</td><td>塔顶</td></tr>
+    <tr><td>塔身垂直度</td><td>倾角</td><td>±5° / 0.01°</td><td>标准节</td></tr>
+    <tr><td>群塔防碰撞</td><td>相对定位</td><td>—</td><td>多机坐标解算</td></tr>
+  </table>
+
+  <h3>3.4 起重机感知方案</h3>
+  <table>
+    <tr><th>测点</th><th>类型</th><th>量程/精度</th><th>说明</th></tr>
+    <tr><td>吊重</td><td>重量传感器</td><td>0–额定 / 1%</td><td>卷扬/滑轮</td></tr>
+    <tr><td>吊臂角度/长度</td><td>倾角+编码器</td><td>0–80° / 0.1°</td><td>吊臂根部</td></tr>
+    <tr><td>支腿压力（4 路）</td><td>压力变送器</td><td>0–30MPa</td><td>支腿油缸，防倾覆</td></tr>
+    <tr><td>回转角度</td><td>绝对值编码器</td><td>0–360°</td><td>转台</td></tr>
+    <tr><td>风速</td><td>风仪</td><td>0–60m/s</td><td>臂头</td></tr>
+    <tr><td>钢丝绳张力</td><td>张力传感器</td><td>0–额定</td><td>可选</td></tr>
+    <tr><td>力矩</td><td>计算量</td><td>—</td><td>安全域判断</td></tr>
+  </table>
+
+  <!-- 4 -->
+  <h2 class="sec" id="s4">四、网络与边缘层方案</h2>
+  <h3>4.1 通信协议</h3>
+  <ul>
+    <li><b>车内/设备内：</b><code>CAN 2.0B</code>、<code>SAE J1939</code>（读发动机/控制器）、<code>Modbus RTU/TCP</code>（传感器/PLC）。</li>
+    <li><b>网关上行：</b><code>MQTT 3.1.1</code>（主题规范见 §7）、<code>HTTP/HTTPS</code> 补充；支持 TLS 加密。</li>
+    <li><b>平台互联：</b><code>OPC UA</code>（对接既有 SCADA/MES）、<code>REST/WebSocket</code> 对外服务。</li>
+  </ul>
+  <h3>4.2 边缘网关技术参数（单台）</h3>
+  <table>
+    <tr><th>项目</th><th>规格</th></tr>
+    <tr><td>处理器</td><td>四核 ARM Cortex-A 及以上，≥2GB RAM</td></tr>
+    <tr><td>接口</td><td>≥2×CAN、≥2×RS485、≥2×以太网、≥4×DI/DO、≥4×AI（4–20mA）</td></tr>
+    <tr><td>无线</td><td>5G/4G 全网通 + WiFi + 可选 NB-IoT</td></tr>
+    <tr><td>能力</td><td>本地协议解析、边缘计算脚本、断网缓存≥7 天、Docker 容器</td></tr>
+    <tr><td>防护</td><td>工业级 -20~70℃、IP40 以上、DIN 导轨安装</td></tr>
+  </table>
+  <h3>4.3 网络拓扑</h3>
+  <p>四台装备网关经<b>工业交换机</b>汇聚至教学网；上行经 <b>5G CPE / 校园网</b> 至平台服务器；教学网与校园网/企业网通过<b>防火墙逻辑隔离</b>；监控中心经独立 VLAN 访问大屏。</p>
+
+  <!-- 5 -->
+  <h2 class="sec" id="s5">五、平台层技术方案</h2>
+  <h3>5.1 服务器配置（虚拟化）</h3>
+  <table>
+    <tr><th>资源</th><th>规格</th><th>用途</th></tr>
+    <tr><td>CPU/内存</td><td>双路 ≥16 核 / ≥64GB</td><td>虚拟化宿主机</td></tr>
+    <tr><td>存储</td><td>≥2TB SSD（系统）+ ≥8TB（时序数据，RAID）</td><td>数据与模型</td></tr>
+    <tr><td>虚拟机</td><td>≥4 台：接入/时序库/孪生/教学</td><td>分域部署</td></tr>
+    <tr><td>备份</td><td>定时快照 + 异地/冷备</td><td>容灾</td></tr>
+  </table>
+  <h3>5.2 核心平台能力</h3>
+  <ul>
+    <li><b>设备接入：</b>统一设备建模、X.509/Token 鉴权、远程配置与 OTA。</li>
+    <li><b>时序数据库：</b>高并发写入（≥1 万点/秒）、按装备/测点/时间检索、自动降采样。</li>
+    <li><b>规则引擎：</b>阈值/死区/联动配置（如风速＞13m/s→塔吊限制起升）。</li>
+    <li><b>API：</b>REST 查询、WebSocket 推送，供教学与科研算法接入。</li>
+  </ul>
+
+  <!-- 6 -->
+  <h2 class="sec" id="s6">六、应用层技术方案</h2>
+  <table>
+    <tr><th>应用</th><th>技术实现</th><th>功能</th></tr>
+    <tr><td>集中监控大屏</td><td>Vue + ECharts/组态</td><td>四机姿态/工况/健康分/报警一屏</td></tr>
+    <tr><td>故障诊断</td><td>规则库 + 故障树</td><td>故障码定位与处置建议</td></tr>
+    <tr><td>预测性维护</td><td>趋势分析 + 机器学习（可选）</td><td>油温/振动趋势预警、保养提醒</td></tr>
+    <tr><td>移动运维</td><td>微信小程序</td><td>扫码查看状态、报修</td></tr>
+    <tr><td>实训考核</td><td>任务引擎 + 过程采集</td><td>任务下发、操作留痕、自动评分</td></tr>
+  </table>
+
+  <!-- 7 -->
+  <h2 class="sec" id="s7">七、数据规范与测点表</h2>
+  <h3>7.1 测点编码规则</h3>
+  <p><code>设备类型-设备编号-测点类-序号</code>，例：<code>EXC-01-ANG-01</code>（挖掘机01-倾角-01）。统一编码保证跨装备数据可聚合。</p>
+  <h3>7.2 通用数据点表（示例）</h3>
+  <table>
+    <tr><th>编码</th><th>名称</th><th>单位</th><th>采样</th><th>告警下限</th><th>告警上限</th></tr>
+    <tr><td>EXC-01-ANG-01</td><td>动臂倾角</td><td>°</td><td>5Hz</td><td>-90</td><td>90</td></tr>
+    <tr><td>EXC-01-PRE-01</td><td>泵出口压力</td><td>MPa</td><td>10Hz</td><td>0</td><td>38</td></tr>
+    <tr><td>TCR-01-LOAD-01</td><td>塔吊吊重</td><td>t</td><td>2Hz</td><td>0</td><td>额定值</td></tr>
+    <tr><td>TCR-01-WIND-01</td><td>风速</td><td>m/s</td><td>1Hz</td><td>0</td><td>13（限动）</td></tr>
+    <tr><td>CRA-01-LEG-01</td><td>支腿压力1</td><td>MPa</td><td>5Hz</td><td>0</td><td>28</td></tr>
+    <tr><td>LOA-01-PRE-01</td><td>举升压力</td><td>MPa</td><td>10Hz</td><td>0</td><td>23</td></tr>
+  </table>
+  <div class="note">完整测点表（含全部装备全部测点、数据类型、精度、存储策略）作为附件随深化设计交付。</div>
+
+  <!-- 8 -->
+  <h2 class="sec" id="s8">八、数字孪生技术</h2>
+  <ul>
+    <li><b>建模：</b>基于装备 CAD/点云构建轻量化 glTF 模型，关节与真实测点一一绑定。</li>
+    <li><b>映射：</b>倾角/位移驱动关节动画，载荷/温度驱动颜色（绿→黄→红）健康态。</li>
+    <li><b>仿真：</b>支持注入故障/超限工况，用于安全演示与算法验证（无需真机冒险）。</li>
+    <li><b>性能：</b>单场景≥4 机同屏，帧率≥30fps，浏览器端运行。</li>
+  </ul>
+
+  <!-- 9 -->
+  <h2 class="sec" id="s9">九、安全技术方案</h2>
+  <ul>
+    <li><b>网络安全：</b>教学网独立 VLAN，与企业网/互联网经防火墙隔离；MQTT 强制 TLS；设备 Token 鉴权。</li>
+    <li><b>数据安全：</b>时序数据加密存储，敏感字段脱敏；定期备份。</li>
+    <li><b>等保：</b>按等保 2.0 二级要求自查（身份鉴别、访问控制、审计）。</li>
+    <li><b>物理安全：</b>装备急停/限位/电子围栏，模型机 ≤24V；监控中心隔断可视。</li>
+  </ul>
+
+  <!-- 10 -->
+  <h2 class="sec" id="s10">十、设备材料明细（BOM）</h2>
+  <table>
+    <tr><th>序号</th><th>名称</th><th>主要技术参数</th><th>单位</th><th>数量</th><th>备注</th></tr>
+    <tr><td>1</td><td>挖掘机教学单元</td><td>含液压/姿态/位置传感套件</td><td>套</td><td>1</td><td>真机/模型</td></tr>
+    <tr><td>2</td><td>装载机教学单元</td><td>含倾角/压力/转速套件</td><td>套</td><td>1</td><td></td></tr>
+    <tr><td>3</td><td>塔吊教学单元</td><td>含黑匣子/风速/防碰撞</td><td>套</td><td>1</td><td></td></tr>
+    <tr><td>4</td><td>起重机教学单元</td><td>含支腿压力/力矩监测</td><td>套</td><td>1</td><td></td></tr>
+    <tr><td>5</td><td>工业边缘网关</td><td>双CAN/双485/5G/断网缓存</td><td>台</td><td>4</td><td>每装备1</td></tr>
+    <tr><td>6</td><td>倾角传感器</td><td>±90°/0.1°</td><td>只</td><td>≥12</td><td>多关节</td></tr>
+    <tr><td>7</td><td>压力变送器</td><td>0–40MPa/0.5%</td><td>只</td><td>≥10</td><td></td></tr>
+    <tr><td>8</td><td>位移传感器</td><td>拉线式 0–2000mm</td><td>只</td><td>≥8</td><td></td></tr>
+    <tr><td>9</td><td>风速仪</td><td>超声波 0–60m/s</td><td>台</td><td>≥2</td><td>塔吊/起重机</td></tr>
+    <tr><td>10</td><td>编码器</td><td>绝对值 0–360°</td><td>只</td><td>≥8</td><td>回转/变幅</td></tr>
+    <tr><td>11</td><td>北斗/GPS 模组</td><td>亚米级</td><td>套</td><td>≥4</td><td></td></tr>
+    <tr><td>12</td><td>IPC 摄像头</td><td>1080P 星光级</td><td>台</td><td>≥8</td><td></td></tr>
+    <tr><td>13</td><td>工业交换机</td><td>千兆/网管型</td><td>台</td><td>2</td><td></td></tr>
+    <tr><td>14</td><td>5G CPE</td><td>全网通</td><td>台</td><td>1</td><td></td></tr>
+    <tr><td>15</td><td>无线 AP</td><td>WiFi6</td><td>台</td><td>2</td><td></td></tr>
+    <tr><td>16</td><td>实训服务器</td><td>双路/64G/10T</td><td>台</td><td>1</td><td>虚拟化</td></tr>
+    <tr><td>17</td><td>数字孪生与监控软件</td><td>含大屏/诊断/考核</td><td>套</td><td>1</td><td>授权</td></tr>
+    <tr><td>18</td><td>监控大屏</td><td>≥55"×4 拼接</td><td>套</td><td>1</td><td></td></tr>
+    <tr><td>19</td><td>传感实训套件</td><td>可拆装模块箱</td><td>套</td><td>≥6</td><td>教学练习</td></tr>
+  </table>
+  <div class="note">BOM 为技术规格框架，具体品牌型号、单价以招标清单为准。</div>
+
+  <!-- 11 -->
+  <h2 class="sec" id="s11">十一、关键技术指标</h2>
+  <div class="kpi">
+    <div class="box"><div class="num">≥98%</div><div class="lbl">测点在线率</div></div>
+    <div class="box"><div class="num">&lt;2s</div><div class="lbl">端到端时延</div></div>
+    <div class="box"><div class="num">&lt;1%</div><div class="lbl">数据丢包率</div></div>
+    <div class="box"><div class="num">≥99%</div><div class="lbl">报警准确率</div></div>
+    <div class="box"><div class="num">≥30fps</div><div class="lbl">孪生帧率</div></div>
+    <div class="box"><div class="num">≥7天</div><div class="lbl">断网缓存</div></div>
+  </div>
+
+  <!-- 12 -->
+  <h2 class="sec" id="s12">十二、标准与规范</h2>
+  <ul>
+    <li>GB 5226.1 机械电气安全 机械电气设备 第1部分</li>
+    <li>GB/T 28181 安全防范视频监控联网系统信息传输</li>
+    <li>GB/T 22239 信息安全技术 网络安全等级保护基本要求</li>
+    <li>SAE J1939 商用车控制器局域网通信协议</li>
+    <li>MQTT 3.1.1 / OPC UA 等开放通信标准</li>
+    <li>职业院校相关专业实训教学条件建设标准</li>
+  </ul>
+
+  <div class="footer">
+    工程机械物联网实训室技术方案（技术深化） · V1.0 · 2026-07<br>
+    本方案为建设方案技术深化，设备参数与 BOM 以最终招标与技术协议为准。
+  </div>
+
+</div>
+</body>
+</html>

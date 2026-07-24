@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工程机械物联网实训室实施方案</title>
+<style>
+  :root{
+    --brand:#1f4e79;--brand-light:#2e6ea8;--accent:#e8a33d;
+    --bg:#fff;--ink:#222;--muted:#5b6b7b;--line:#e2e8f0;--soft:#f5f8fc;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    color:var(--ink);line-height:1.72;margin:0;background:var(--soft);}
+  .page{max-width:980px;margin:0 auto;background:var(--bg);padding:56px 64px;
+    box-shadow:0 0 40px rgba(0,0,0,.06);}
+  .cover{text-align:center;padding:70px 20px 50px;border-bottom:4px solid var(--brand);}
+  .cover .tag{display:inline-block;letter-spacing:.4em;color:var(--brand-light);font-size:14px;
+    border:1px solid var(--brand-light);padding:6px 18px;border-radius:30px;margin-bottom:24px;}
+  .cover h1{font-size:36px;margin:0 0 12px;color:var(--brand);font-weight:800;}
+  .cover .sub{font-size:17px;color:var(--muted);margin-bottom:34px;}
+  .cover .meta{color:var(--muted);font-size:14px;line-height:2;}
+  .cover .meta b{color:var(--ink);}
+  .toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:26px 36px;margin:38px 0;}
+  .toc h2{margin:0 0 12px;font-size:18px;color:var(--brand);}
+  .toc ol{margin:0;padding-left:22px;}
+  .toc li{margin:5px 0;}
+  .toc a{color:var(--brand-light);text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  h2.sec{font-size:23px;color:var(--brand);border-left:6px solid var(--accent);
+    padding-left:14px;margin:46px 0 16px;font-weight:800;break-before:page;}
+  h3{font-size:17px;color:var(--brand-light);margin:24px 0 8px;}
+  h4{font-size:14.5px;color:var(--ink);margin:16px 0 4px;}
+  p{margin:9px 0;}
+  ul,ol{padding-left:24px;}
+  li{margin:5px 0;}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top;}
+  th{background:var(--brand);color:#fff;font-weight:600;}
+  tr:nth-child(even) td{background:var(--soft);}
+  .card{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0;background:#fff;}
+  .card.tip{background:#fff7e9;border-color:#f0d29a;}
+  .card.blue{background:#eef5fb;border-color:#cfe0f1;}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;
+    padding:2px 9px;border-radius:20px;margin-right:5px;vertical-align:middle;}
+  .kpi{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;}
+  .kpi .box{flex:1;min-width:140px;border:1px solid var(--line);border-radius:10px;
+    padding:14px;text-align:center;background:var(--soft);}
+  .kpi .num{font-size:24px;font-weight:800;color:var(--brand);}
+  .kpi .lbl{font-size:12.5px;color:var(--muted);margin-top:3px;}
+  /* 甘特 */
+  .gantt td.task{background:#fff;font-weight:600;white-space:nowrap;}
+  .gantt .bar{height:16px;border-radius:4px;display:inline-block;vertical-align:middle;}
+  .gantt .m{text-align:center;font-size:12px;color:var(--muted);}
+  .b1{background:var(--brand-light);} .b2{background:var(--accent);}
+  .b3{background:#5aa469;} .b4{background:#c0563f;}
+  .note{font-size:12.5px;color:var(--muted);}
+  .footer{margin-top:54px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px;text-align:center;}
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;max-width:100%;padding:22px 26px;}
+    .toc{break-after:page;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="tag">建 设 方 案 · 落 地 执 行</div>
+    <h1>工程机械物联网实训室实施方案</h1>
+    <div class="sub">配套《建设方案》的执行手册：组织 · 路线 · 任务分解 · 进度 · 验收</div>
+    <div class="meta">
+      适用对象：<b>高等职业院校 / 应用型本科</b><br>
+      文档版本：<b>V1.0</b> &nbsp;|&nbsp; 编制日期：<b>2026 年 7 月</b> &nbsp;|&nbsp; 建设周期：<b>9 个月</b>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <h2>目 录</h2>
+    <ol>
+      <li><a href="#s1">编制依据与项目概况</a></li>
+      <li><a href="#s2">实施目标与原则</a></li>
+      <li><a href="#s3">实施组织体系与职责（RACI）</a></li>
+      <li><a href="#s4">实施总体路线与里程碑</a></li>
+      <li><a href="#s5">分阶段实施细则（WBS + 交付物）</a></li>
+      <li><a href="#s6">进度计划（甘特表）</a></li>
+      <li><a href="#s7">质量保障措施</a></li>
+      <li><a href="#s8">安全与风险管控</a></li>
+      <li><a href="#s9">验收标准与办法</a></li>
+      <li><a href="#s10">培训与移交</a></li>
+      <li><a href="#s11">实施保障措施</a></li>
+      <li><a href="#s12">附录：关键文档清单</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <h2 class="sec" id="s1">一、编制依据与项目概况</h2>
+  <h3>1.1 编制依据</h3>
+  <ul>
+    <li>《工程机械物联网实训室建设方案》（V1.0，2026-07）</li>
+    <li>学校相关实训基地建设规划、年度预算与采购管理办法</li>
+    <li>《职业院校数字校园规范》《职业学校专业实训教学条件建设标准》</li>
+    <li>相关安全标准：GB 5226.1 机械电气安全、GB/T 28181 视频监控、等保 2.0 基本要求</li>
+  </ul>
+  <h3>1.2 项目概况</h3>
+  <table>
+    <tr><th>项</th><th>内容</th></tr>
+    <tr><td>建设内容</td><td>挖掘机、装载机、塔吊、起重机四类装备物联网实训单元 + 公共物联网基础平台 + 数字孪生监控 + 课程资源</td></tr>
+    <tr><td>建设面积</td><td>200–300 ㎡（室内，含装备区/网关区/监控中心）</td></tr>
+    <tr><td>投资估算</td><td>约 220–420 万元（不含土建主体改造）</td></tr>
+    <tr><td>总周期</td><td>9 个月（自立项批复起算）</td></tr>
+    <tr><td>交付形态</td><td>可运行的实训室 + 课程资源库 + 验收文档</td></tr>
+  </table>
+
+  <!-- 2 -->
+  <h2 class="sec" id="s2">二、实施目标与原则</h2>
+  <h3>2.1 实施目标</h3>
+  <p>在 9 个月内，完成从<b>需求细化 → 采购 → 场地改造 → 安装调试 → 平台集成 → 课程开发 → 师资培训 → 验收运营</b>的全流程闭环，确保实训室按建设方案的功能定位交付，且"建得成、用得起、效果好"。</p>
+  <h3>2.2 实施原则</h3>
+  <ul>
+    <li><span class="badge">闭环</span>每个阶段有明确交付物与验收门，未通过不得进入下一阶段。</li>
+    <li><span class="badge">合规</span>采购、招标、验收全程留痕，符合财务与审计要求。</li>
+    <li><span class="badge">协同</span>校企协同、部门联动，避免"建设与教学两张皮"。</li>
+    <li><span class="badge">可溯</span>配置、接口、账号、培训全过程文档化，便于运维移交。</li>
+  </ul>
+
+  <!-- 3 -->
+  <h2 class="sec" id="s3">三、实施组织体系与职责（RACI）</h2>
+  <table>
+    <tr><th>角色</th><th>组成</th><th>主要职责</th></tr>
+    <tr><td>项目领导小组</td><td>校领导、院系负责人、国资/财务/后勤</td><td>立项批复、预算保障、重大变更决策、终验</td></tr>
+    <tr><td>项目经理（PM）</td><td>院系指派专人</td><td>总体统筹、进度/质量/风险、跨部门协调、阶段评审</td></tr>
+    <tr><td>技术组</td><td>机械/物联网/软件专业教师 + 企业工程师</td><td>需求规格、选型技术参数、系统集成、验收测试</td></tr>
+    <tr><td>采购组</td><td>国资处/招标代理</td><td>招标文书、合同、到货验收、付款</td></tr>
+    <tr><td>保障组</td><td>后勤/基建/网络中心/安保</td><td>场地改造、强弱电、网络、消防与安防</td></tr>
+    <tr><td>课程组</td><td>骨干教师 + 企业导师</td><td>课程标准、实训指导书、资源库、师资培训</td></tr>
+  </table>
+  <h4>RACI 责任矩阵（R=负责执行，A=最终负责，C=被咨询，I=被告知）</h4>
+  <table>
+    <tr><th>阶段 \ 角色</th><th>领导小组</th><th>项目经理</th><th>技术组</th><th>采购组</th><th>保障组</th><th>课程组</th></tr>
+    <tr><td>需求与设计</td><td>A</td><td>R</td><td>R</td><td>C</td><td>C</td><td>C</td></tr>
+    <tr><td>招标采购</td><td>A</td><td>R</td><td>C</td><td>R</td><td>I</td><td>I</td></tr>
+    <tr><td>场地改造</td><td>I</td><td>R</td><td>C</td><td>I</td><td>R</td><td>I</td></tr>
+    <tr><td>安装调试</td><td>I</td><td>R</td><td>R</td><td>C</td><td>R</td><td>C</td></tr>
+    <tr><td>平台集成</td><td>I</td><td>R</td><td>R</td><td>I</td><td>C</td><td>C</td></tr>
+    <tr><td>课程开发</td><td>I</td><td>C</td><td>C</td><td>I</td><td>I</td><td>R/A</td></tr>
+    <tr><td>师资培训</td><td>I</td><td>R</td><td>C</td><td>I</td><td>I</td><td>R</td></tr>
+    <tr><td>试运行验收</td><td>A</td><td>R</td><td>R</td><td>C</td><td>C</td><td>R</td></tr>
+  </table>
+
+  <!-- 4 -->
+  <h2 class="sec" id="s4">四、实施总体路线与里程碑</h2>
+  <div class="flow" style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div class="card blue" style="flex:1;min-width:150px;"><b>M0 立项批复</b><br><span class="note">预算下达、PM 任命</span></div>
+    <div class="card blue" style="flex:1;min-width:150px;"><b>M1 设计冻结</b><br><span class="note">技术规格书定稿</span></div>
+    <div class="card blue" style="flex:1;min-width:150px;"><b>M2 合同签订</b><br><span class="note">主要设备到场</span></div>
+    <div class="card blue" style="flex:1;min-width:150px;"><b>M3 安装完成</b><br><span class="note">装备就位联网</span></div>
+    <div class="card blue" style="flex:1;min-width:150px;"><b>M4 平台上线</b><br><span class="note">大屏/孪生可用</span></div>
+    <div class="card blue" style="flex:1;min-width:150px;"><b>M5 终验交付</b><br><span class="note">运营移交</span></div>
+  </div>
+
+  <!-- 5 -->
+  <h2 class="sec" id="s5">五、分阶段实施细则（WBS + 交付物）</h2>
+
+  <h3>阶段 1 · 需求细化与设计（第 1–2 月）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>现场勘测</td><td>测量场地尺寸、承重、强弱电点位、网络出口</td><td>勘测报告、平面草图</td></tr>
+    <tr><td>需求确认</td><td>与课程组确认实训项目对测点/接口的要求</td><td>需求规格书</td></tr>
+    <tr><td>技术规格</td><td>编写装备、传感器、网关、服务器、软件的技参</td><td>设备技术参数表</td></tr>
+    <tr><td>方案冻结</td><td>领导小组评审，锁定范围与预算</td><td>评审纪要（M1）</td></tr>
+  </table>
+
+  <h3>阶段 2 · 招标采购（第 2–5 月，与装修部分并行）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>招标准备</td><td>编制招标文件、控制价、评分办法</td><td>招标文件、采购公告</td></tr>
+    <tr><td>开评定标</td><td>专家评审、结果公示</td><td>中标通知书</td></tr>
+    <tr><td>合同签订</td><td>明确 SLA、质保、培训、验收条款</td><td>供货合同（M2）</td></tr>
+    <tr><td>到货跟踪</td><td>排产跟进、到货预通知</td><td>到货计划</td></tr>
+  </table>
+
+  <h3>阶段 3 · 场地改造与装修（第 3–5 月）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>强弱电</td><td>装备专用回路、UPS、桥架/地槽布线</td><td>电气竣工图</td></tr>
+    <tr><td>网络</td><td>交换机、AP、5G CPE、教学网/企业网隔离</td><td>网络拓扑图</td></tr>
+    <tr><td>装修</td><td>地面分区画线、隔断、标识、消防/安防</td><td>装修验收单</td></tr>
+    <tr><td>大屏基础</td><td>监控中心电视墙/LED 支架与供电</td><td>安装确认单</td></tr>
+  </table>
+
+  <h3>阶段 4 · 设备安装与组网（第 6 月）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>装备就位</td><td>四台装备进场、固定、急停/限位安装</td><td>设备到货验收单</td></tr>
+    <tr><td>传感部署</td><td>按规格安装倾角/压力/位移/北斗/视频等</td><td>传感点位图、标定记录</td></tr>
+    <tr><td>网关配置</td><td>CAN/J1939、Modbus 接入，MQTT 上云</td><td>网关配置文档</td></tr>
+    <tr><td>联调</td><td>四机数据打通至本地汇聚</td><td>联调报告（M3）</td></tr>
+  </table>
+
+  <h3>阶段 5 · 平台部署与系统集成（第 7 月）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>平台部署</td><td>服务器虚拟化、时序库、规则引擎</td><td>部署手册</td></tr>
+    <tr><td>数字孪生</td><td>建模、数据绑定、大屏组态</td><td>孪生场景、大屏页面</td></tr>
+    <tr><td>集成测试</td><td>端到端数据流、报警联动、断网缓存</td><td>集成测试报告（M4）</td></tr>
+    <tr><td>安全加固</td><td>账号分级、网络隔离、等保自查</td><td>安全配置清单</td></tr>
+  </table>
+
+  <h3>阶段 6 · 课程资源开发（第 6–8 月，与安装并行）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>课程标准</td><td>8 大模块大纲、考核标准</td><td>课程标准文件</td></tr>
+    <tr><td>实训指导书</td><td>分装备、分项目的操作步骤与评分</td><td>实训指导书（全套）</td></tr>
+    <tr><td>资源库</td><td>视频、PPT、数据包、案例</td><td>数字化资源库</td></tr>
+  </table>
+
+  <h3>阶段 7 · 师资培训（第 8 月）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>厂商培训</td><td>装备/平台原厂操作与维护培训</td><td>培训签到、考核记录</td></tr>
+    <tr><td>校内磨课</td><td>教师试讲、复盘、优化指导书</td><td>试讲记录</td></tr>
+    <tr><td>企业实践</td><td>教师进企 ≥2 周（可选并行）</td><td>实践证明</td></tr>
+  </table>
+
+  <h3>阶段 8 · 试运行与验收（第 9 月）</h3>
+  <table>
+    <tr><th>任务</th><th>关键动作</th><th>交付物</th></tr>
+    <tr><td>试运行</td><td>1–2 个教学班真实开课，收集问题</td><td>试运行报告</td></tr>
+    <tr><td>整改</td><td>缺陷修复、性能调优</td><td>整改清单（闭环）</td></tr>
+    <tr><td>终验</td><td>领导小组+专家评审，文档归档</td><td>验收报告（M5）</td></tr>
+    <tr><td>移交</td><td>资产入账、运维手册、账号移交</td><td>移交单</td></tr>
+  </table>
+
+  <!-- 6 -->
+  <h2 class="sec" id="s6">六、进度计划（甘特表）</h2>
+  <table class="gantt">
+    <tr><th style="width:230px;">任务 / 月份</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+    <tr><td class="task">需求细化与设计</td><td colspan="2"><span class="bar b1" style="width:100%"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="task">招标采购</td><td></td><td colspan="3"><span class="bar b2" style="width:100%"></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="task">场地改造装修</td><td></td><td></td><td colspan="3"><span class="bar b3" style="width:100%"></span></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="task">课程资源开发</td><td></td><td></td><td></td><td></td><td></td><td colspan="3"><span class="bar b2" style="width:100%"></span></td><td></td></tr>
+    <tr><td class="task">设备安装与组网</td><td></td><td></td><td></td><td></td><td></td><td><span class="bar b4" style="width:100%"></span></td><td></td><td></td><td></td></tr>
+    <tr><td class="task">平台部署集成</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="bar b1" style="width:100%"></span></td><td></td><td></td></tr>
+    <tr><td class="task">师资培训</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="bar b3" style="width:100%"></span></td><td></td></tr>
+    <tr><td class="task">试运行与验收</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="bar b4" style="width:100%"></span></td></tr>
+  </table>
+  <div class="note">说明：采购与装修并行可压缩总工期；设备安装需待场地与到货双就绪后启动。</div>
+
+  <!-- 7 -->
+  <h2 class="sec" id="s7">七、质量保障措施</h2>
+  <ul>
+    <li><b>阶段门评审：</b>设 M0–M5 六个里程碑，未通过评审不得进入下一阶段，重大变更须领导小组审批。</li>
+    <li><b>到货验收：</b>逐台核对型号、数量、合格证、质保书，留存开箱影像。</li>
+    <li><b>技术测试：</b>制定《集成测试大纲》，覆盖数据完整性（丢包率＜1%）、实时性（端到端时延＜2s）、报警准确率（≥99%）。</li>
+    <li><b>文档齐套：</b>竣工图、配置文档、操作手册、培训记录随项目归档，作为验收必要条件。</li>
+    <li><b>质保条款：</b>硬件≥3 年、软件≥1 年免费升级与远程支持，明确响应时效（紧急 4h 内）。</li>
+  </ul>
+
+  <!-- 8 -->
+  <h2 class="sec" id="s8">八、安全与风险管控</h2>
+  <table>
+    <tr><th>风险</th><th>等级</th><th>管控措施</th></tr>
+    <tr><td>安装期机械/用电伤害</td><td>高</td><td>作业票、专人监护、急停先于通电、穿戴劳保</td></tr>
+    <tr><td>进度延误（采购/到货）</td><td>中</td><td>关键设备提前锁定货源、设置缓冲周、周例会跟踪</td></tr>
+    <tr><td>数据不通/协议不匹配</td><td>中</td><td>阶段 1 明确接口开放义务，阶段 4 先单点打通再扩展</td></tr>
+    <tr><td>预算超支</td><td>中</td><td>控制价 + 变更审批，模型机替代部分真机控本</td></tr>
+    <tr><td>验收不达标</td><td>低</td><td>试运行先暴露问题，整改闭环后终验</td></tr>
+  </table>
+
+  <!-- 9 -->
+  <h2 class="sec" id="s9">九、验收标准与办法</h2>
+  <h3>9.1 验收维度与指标</h3>
+  <table>
+    <tr><th>维度</th><th>验收要点</th><th>合格标准</th></tr>
+    <tr><td>装备与传感</td><td>四台装备 + 测点完整、标定有效</td><td>测点在线率 ≥98%</td></tr>
+    <tr><td>网络与平台</td><td>数据上云、存储、查询正常</td><td>端到端时延＜2s，丢包＜1%</td></tr>
+    <tr><td>应用功能</td><td>大屏、报警联动、数字孪生映射</td><td>功能项 100% 可用</td></tr>
+    <tr><td>课程资源</td><td>8 模块指导书 + 资源库</td><td>齐全、可开课</td></tr>
+    <tr><td>师资</td><td>教师能独立授课</td><td>试讲通过 ≥90%</td></tr>
+    <tr><td>文档</td><td>竣工图/手册/记录齐套</td><td>100% 归档</td></tr>
+  </table>
+  <h3>9.2 验收流程</h3>
+  <ol>
+    <li>承建方提交《竣工报告》与自测数据；</li>
+    <li>校方组织试运行（≥2 教学班）；</li>
+    <li>第三方/校内专家现场测试与资料审查；</li>
+    <li>出具《验收报告》，遗留问题列整改清单并限期闭环；</li>
+    <li>领导小组签批，资产入账与移交。</li>
+  </ol>
+
+  <!-- 10 -->
+  <h2 class="sec" id="s10">十、培训与移交</h2>
+  <ul>
+    <li><b>用户培训：</b>面向教师（操作/排障/教学）、管理员（平台运维/账号/备份）分层培训。</li>
+    <li><b>移交清单：</b>资产明细、账号口令、授权文件、源码/配置备份、备品备件。</li>
+    <li><b>运维机制：</b>明确校内运维责任人、厂商支持通道、年度巡检计划。</li>
+    <li><b>持续迭代：</b>建立"教学反馈→功能优化"机制，每学期复盘一次。</li>
+  </ul>
+
+  <!-- 11 -->
+  <h2 class="sec" id="s11">十一、实施保障措施</h2>
+  <div class="kpi">
+    <div class="box"><div class="num">组织</div><div class="lbl">领导小组 + PM 负责制</div></div>
+    <div class="box"><div class="num">资金</div><div class="lbl">专款专用 + 分期付款</div></div>
+    <div class="box"><div class="num">制度</div><div class="lbl">阶段门 + 周例会</div></div>
+    <div class="box"><div class="num">技术</div><div class="lbl">校企协同 + 开放接口</div></div>
+  </div>
+
+  <!-- 12 -->
+  <h2 class="sec" id="s12">十二、附录：关键文档清单</h2>
+  <table>
+    <tr><th>类别</th><th>文档</th></tr>
+    <tr><td>前期</td><td>建设方案、需求规格书、勘测报告、技术参数表</td></tr>
+    <tr><td>采购</td><td>招标文件、合同、到货验收单</td></tr>
+    <tr><td>施工</td><td>电气/网络竣工图、装修验收单、传感点位图</td></tr>
+    <tr><td>技术</td><td>网关配置、部署手册、集成测试报告、安全配置清单</td></tr>
+    <tr><td>教学</td><td>课程标准、实训指导书、资源库、培训记录</td></tr>
+    <tr><td>验收</td><td>试运行报告、整改清单、验收报告、移交单</td></tr>
+  </table>
+
+  <div class="footer">
+    工程机械物联网实训室实施方案（高职/应用型本科版） · V1.0 · 2026-07<br>
+    本方案为《建设方案》的配套执行手册，具体以项目实际批复与合同为准。
+  </div>
+
+</div>
+</body>
+</html>
